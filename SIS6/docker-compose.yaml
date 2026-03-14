@@ -1,0 +1,16 @@
+services:
+  db:
+    container_name: postgres
+    image: postgres:16
+    environment:
+      POSTGRES_USER: areke
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: tsis5
+    volumes:
+      - db:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    restart: unless-stopped
+
+volumes:
+  db:

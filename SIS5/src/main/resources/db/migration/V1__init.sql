@@ -1,0 +1,49 @@
+CREATE TABLE IF NOT EXISTS students (
+    id VARCHAR(12) PRIMARY KEY,
+    name VARCHAR(50) NOT NULL,
+    surname VARCHAR(50) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    phoneNumber VARCHAR(15) NOT NULL,
+    yearOfStudy INT NOT NULL,
+    gpa FLOAT NOT NULL DEFAULT 0,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
+
+CREATE TABLE IF NOT EXISTS teachers (
+    id VARCHAR(12) PRIMARY KEY,
+    firstName VARCHAR(50) NOT NULL,
+    lastName VARCHAR(50) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    phoneNumber VARCHAR(15) NOT NULL,
+    isActive BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
+
+CREATE TABLE IF NOT EXISTS courses (
+    id VARCHAR(12) PRIMARY KEY,
+    discipline VARCHAR(100) NOT NULL,
+    credits INT NOT NULL,
+    description VARCHAR(150) NOT NULL,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
+
+CREATE TABLE IF NOT EXISTS course_enrollment (
+    course_id VARCHAR(12) NOT NULL,
+    student_id VARCHAR(12) NOT NULL,
+    PRIMARY KEY (course_id, student_id),
+    CONSTRAINT fk_course FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE,
+    CONSTRAINT fk_student FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+    );
+
+CREATE TABLE IF NOT EXISTS course_teachers (
+    course_id VARCHAR(12) NOT NULL,
+    teacher_id VARCHAR(12) NOT NULL,
+    PRIMARY KEY (course_id, teacher_id),
+    CONSTRAINT fk_course_teacher FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE,
+    CONSTRAINT fk_teacher FOREIGN KEY (teacher_id) REFERENCES teachers(id) ON DELETE CASCADE
+    );
